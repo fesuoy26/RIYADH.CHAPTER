@@ -465,6 +465,17 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between
 .ev .ds.open{display:block}
 .ev .mr{align-self:flex-start;background:none;border:0;padding:0;min-height:36px;color:var(--lamp);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .ev .row{margin-top:auto;padding-top:6px}
+.rsvp{margin-top:6px;padding:14px;border-radius:14px;background:#0b1a30;border:1px solid var(--line)}
+.rq{font-weight:600;font-size:16px;margin-bottom:10px}.rq b{color:var(--lamp)}
+.rb{display:flex;flex-wrap:wrap;gap:8px}
+.rb button{flex:1 1 auto;min-height:44px;padding:7px 14px 5px;border-radius:11px;border:1.5px solid #3e5f92;background:#0e2140;font-weight:600;font-size:15.5px;cursor:pointer;line-height:1.35}
+.rb button:hover{border-color:var(--sky)}
+.rb .r-yes[aria-pressed=true]{background:#2fbf71;border-color:#2fbf71;color:#04240f}
+.rb .r-maybe[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:#2a1606}
+.rb .r-no[aria-pressed=true]{background:#c9576b;border-color:#c9576b;color:#fff}
+.rc{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px;color:#bfe9cf}.rc svg{flex:none;width:20px;height:20px}
+dialog .rb{margin-top:4px}
+.att h4{margin:18px 0 6px;font-size:17px}.att ul{list-style:none;margin:0;padding:0}.att li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #1e375f;font-size:15.5px}.att small{color:var(--soft)}
 .past{margin-top:40px}
 .past summary{cursor:pointer;font-weight:700;font-size:20px;min-height:44px;display:flex;align-items:center}
 .past li{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #1e375f}
@@ -546,8 +557,8 @@ dialog .acts{margin-top:22px}
 .achips{display:flex;flex-wrap:wrap;gap:8px}
 .achips .chip{min-height:44px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.ok{text-align:center;display:grid;gap:12px;justify-items:center;padding:20px 0}
-.ok svg{width:64px;height:64px;color:#7fe0a5}
+.rdone{text-align:center;display:grid;gap:12px;justify-items:center;padding:20px 0}
+.rdone svg{width:64px;height:64px;color:#7fe0a5}
 .priv{font-size:15px;color:var(--soft);line-height:1.6}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin:22px -4px 20px;padding:4px}
 .tab{flex:none;min-height:44px;padding:7px 16px 5px;border-radius:12px;border:1px solid var(--line);background:#0b1a30d9;font-weight:600;cursor:pointer;color:var(--soft)}
@@ -585,7 +596,7 @@ dialog .acts{margin-top:22px}
     <p class="err" id="rerr" role="alert" style="margin:0"></p>
     <button class="btn pri" id="rgo">വിവരങ്ങൾ സമർപ്പിക്കുക</button>
    </form>
-   <div class="ok" id="rok" hidden><svg class="i"><use href="#check"/></svg><h3 id="rokH"></h3><p class="soft">കമ്മിറ്റി പരിശോധിച്ച ശേഷം നിങ്ങളെ അംഗങ്ങളുടെ പട്ടികയിൽ ചേർക്കും. നന്ദി. 💙</p><button class="btn gh sm" id="ragain">മറ്റൊരാളുടെ വിവരം നൽകുക</button></div>
+   <div class="rdone" id="rok" hidden><svg class="i"><use href="#check"/></svg><h3 id="rokH"></h3><p class="soft">കമ്മിറ്റി പരിശോധിച്ച ശേഷം നിങ്ങളെ അംഗങ്ങളുടെ പട്ടികയിൽ ചേർക്കും. നന്ദി. 💙</p><button class="btn gh sm" id="ragain">മറ്റൊരാളുടെ വിവരം നൽകുക</button></div>
   </section>
   <section class="mine" aria-labelledby="mineH">
    <h2 id="mineH" style="font-size:clamp(24px,2.6vw,30px)">എന്റെ വിഹിതം</h2>
@@ -888,7 +899,7 @@ $$('[data-im]').forEach(e=>e.style.setProperty('--im',/^\d$/.test(e.dataset.im)?
 const api=()=>{const u=ls.get('ckd-api')||API_URL;return /^https:\/\/script\.google(usercontent)?\.com\//.test(u)||/^http:\/\/127\.0\.0\.1/.test(u)?u:''};
 const get=async q=>{const u=api();if(!u)throw new Error('NOAPI');const r=await fetch(u+'?'+new URLSearchParams(q),{cache:'no-store'});const j=await r.json();if(!j.ok)throw new Error(j.error||'ERR');return j};
 const post=async b=>{const u=api();if(!u)throw new Error('NOAPI');const r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)});const j=await r.json();if(!j.ok)throw new Error(j.error||'ERR');return j};
-const why=e=>({NOAPI:'ആപ്പ് ഇതുവരെ Google Sheet-മായി ബന്ധിപ്പിച്ചിട്ടില്ല.',PIN:'PIN ശരിയല്ല.',MOBILE:'മൊബൈൽ നമ്പർ ശരിയല്ല.',NAME:'പേര് ശരിയായി നൽകുക.',AREA:'പ്രദേശം തിരഞ്ഞെടുക്കുക.'})[e.message]||(e instanceof TypeError?'ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക, വീണ്ടും ശ്രമിക്കുക.':'സേവ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.');
+const why=e=>({NOAPI:'ആപ്പ് ഇതുവരെ Google Sheet-മായി ബന്ധിപ്പിച്ചിട്ടില്ല.',PIN:'PIN ശരിയല്ല.',MOBILE:'മൊബൈൽ നമ്പർ ശരിയല്ല.',NAME:'പേര് ശരിയായി നൽകുക.',AREA:'പ്രദേശം തിരഞ്ഞെടുക്കുക.',PAST:'ഈ പരിപാടി കഴിഞ്ഞുപോയി.',EVENT:'ഈ പരിപാടി ഇപ്പോൾ ലഭ്യമല്ല.',RESP:'മറുപടി തിരഞ്ഞെടുക്കുക.'})[e.message]||(e instanceof TypeError?'ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക, വീണ്ടും ശ്രമിക്കുക.':'സേവ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.');
 
 /* live data: built-in copy, then this device's last copy, then the sheet */
 let D=JSON.parse($('data').textContent);const C0=ls.get('ckd-data');if(C0?.at&&(!D.at||C0.at>D.at))D=C0;
@@ -962,15 +973,35 @@ const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth()
 const left=d=>Math.round((pd(d)-today())/864e5);
 const cal=e=>{const x=pd(e.d),f=t=>`${t.getFullYear()}${String(t.getMonth()+1).padStart(2,'0')}${String(t.getDate()).padStart(2,'0')}`,n=new Date(x);n.setDate(n.getDate()+1);
  return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.title,dates:f(x)+'/'+f(n),details:[e.t?'സമയം: '+e.t:'',e.desc].filter(Boolean).join('\n'),location:e.place||''})};
+const RL={YES:'പങ്കെടുക്കും',MAYBE:'ശ്രമിക്കാം',NO:'പങ്കെടുക്കാൻ കഴിയില്ല'};
+const mine2=()=>ls.get('ckd-rsvp')||{};
+const rsvpBox=e=>{const my=mine2()[e.id],t=e.att;
+ return`<div class="rsvp"><p class="rq">${my?`നിങ്ങളുടെ മറുപടി: <b>${RL[my]}</b>`:'ഈ പരിപാടിയിൽ നിങ്ങൾ പങ്കെടുക്കുമോ?'}</p><div class="rb">${['YES','MAYBE','NO'].map(k=>`<button type="button" class="r-${k.toLowerCase()}" data-ev="${esc(e.id)}" data-r="${k}" aria-pressed="${my===k}">${RL[k]}</button>`).join('')}</div>${t&&(t.yes||t.maybe)?`<p class="rc">${ico('check')}<span>${t.yes?`${t.yes} പേർ പങ്കെടുക്കും${t.guests?`, കൂടെ ${t.guests} കുടുംബാംഗങ്ങൾ`:''}`:''}${t.yes&&t.maybe?' · ':''}${t.maybe?`${t.maybe} പേർ ശ്രമിക്കും`:''}</span></p>`:''}</div>`};
 const evs=()=>{const all=(D.events||[]).filter(e=>e.d).sort((a,b)=>a.d.localeCompare(b.d)),up=all.filter(e=>left(e.d)>=0),past=all.filter(e=>left(e.d)<0).reverse();
  $('evs').innerHTML=up.map(e=>{const x=pd(e.d),L=left(e.d),w=`<span class="when"><b>${x.getDate()}</b><span>${MML[x.getMonth()]}</span></span>`;
   return`<article class="ev">${e.poster?`<button class="po" data-po="${esc(e.poster)}" aria-label="${esc(e.title)}: പോസ്റ്റർ വലുതാക്കുക"><img src="${esc(e.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">${w}</button>`:`<div class="po none">${w}</div>`}
   <div class="bd"><span class="soon">${L===0?'ഇന്ന്':L===1?'നാളെ':L+' ദിവസം കൂടി'}</span><h3>${esc(e.title)}</h3><div class="meta"><span>${ico('cal')}${dml(e.d)}</span>${e.t?`<span>${ico('clock')}${esc(e.t)}</span>`:''}${e.place?`<span>${ico('pin')}${esc(e.place)}</span>`:''}</div>
   ${e.desc?`<p class="ds">${esc(e.desc)}</p><button class="mr" hidden>കൂടുതൽ വായിക്കുക</button>`:''}
+  ${e.id?rsvpBox(e):''}
   <div class="row"><a class="btn wa sm" target="_blank" rel="noopener" href="${esc(wa('',`📢 *${e.title}*\nചോക്കാട് പാലിയേറ്റിവ് കെയർ, റിയാദ് ചാപ്റ്റർ\n\n🗓 ${dml(e.d)}${e.t?'\n🕘 '+e.t:''}${e.place?'\n📍 '+e.place:''}\n\n${e.desc}\n\n${url('#events')}`.trim()))}"><svg><use href="#wa"/></svg>പങ്കുവെക്കുക</a><a class="btn gh sm" target="_blank" rel="noopener" href="${esc(cal(e))}">${ico('cal')}കലണ്ടറിൽ ചേർക്കുക</a></div></div></article>`}).join('')||`<div class="gempty" style="grid-column:1/-1">${ico('cal')}<h3>പുതിയ പരിപാടികൾ ഉടൻ അറിയിക്കും</h3><p class="soft">പരിപാടികൾ പ്രഖ്യാപിക്കുമ്പോൾ ഇവിടെ തെളിയും.</p></div>`;
  $$('#evs .ds').forEach(p=>{const b=p.nextElementSibling;requestAnimationFrame(()=>{if(p.scrollHeight>p.clientHeight+2)b.hidden=false});b.onclick=()=>{p.classList.toggle('open');b.textContent=p.classList.contains('open')?'ചുരുക്കുക':'കൂടുതൽ വായിക്കുക'}});
  $('past').hidden=!past.length;$('pastL').innerHTML=past.map(e=>`<li><b>${esc(e.title)}</b><span class="soft">${dml(e.d)}${e.place?', '+esc(e.place):''}</span></li>`).join('')};
-$('evs').onclick=e=>{const b=e.target.closest('[data-po]');if(b)box([{s:b.dataset.po}],0,'')};
+$('evs').onclick=e=>{const b=e.target.closest('[data-po]');if(b)box([{s:b.dataset.po}],0,'');const q=e.target.closest('[data-r]');if(q)reply(q.dataset.ev,q.dataset.r)};
+const reply=(id,pick)=>{const ev=(D.events||[]).find(x=>x.id===id);if(!ev)return;const me=ls.get('ckd-me')||{};let R=pick;
+ const f=dlg(`<h3>${esc(ev.title)}</h3><p class="soft" style="margin-top:4px">${dml(ev.d)}${ev.t?' · '+esc(ev.t):''}${ev.place?' · '+esc(ev.place):''}</p>
+ <span class="lab" style="margin-top:16px">നിങ്ങളുടെ മറുപടി</span><div class="rb" id="rr">${['YES','MAYBE','NO'].map(k=>`<button type="button" class="r-${k.toLowerCase()}" data-k="${k}" aria-pressed="${k===R}">${RL[k]}</button>`).join('')}</div>
+ <label for="vm">മൊബൈൽ നമ്പർ</label><input id="vm" name="m" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx അല്ലെങ്കിൽ +91 ..." value="${me.m?show(me.m):''}" required>
+ <label for="vn">പേര് (ഇംഗ്ലീഷിൽ)</label><input id="vn" name="n" autocomplete="name" value="${esc(me.n?nice(me.n):'')}" placeholder="അംഗ പട്ടികയിൽ നമ്പറുണ്ടെങ്കിൽ പട്ടികയിലെ പേര് ഉപയോഗിക്കും">
+ <div id="vgw"><label for="vg">കൂടെ വരുന്ന കുടുംബാംഗങ്ങൾ (നിങ്ങളെ കൂടാതെ)</label><input id="vg" name="g" type="number" inputmode="numeric" min="0" max="20" value="0"></div>
+ <input name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+ ${foot('മറുപടി അയക്കുക')}`,async f=>{const E=f.querySelector('.err'),d=CORE.digits(f.m.value);E.textContent='';
+  if(!CORE.good(d)){E.textContent='മൊബൈൽ നമ്പർ ശരിയല്ല. ഉദാ: 05xxxxxxxx അല്ലെങ്കിൽ +91 ചേർത്ത് 10 അക്കം.';return false}
+  const b=f.querySelector('.pri');b.disabled=true;b.textContent='അയക്കുന്നു…';
+  try{const x=await post({a:'rsvp',ev:id,r:R,m:d,n:f.n.value.trim(),g:R==='NO'?0:+f.g.value||0,hp:f.hp.value});
+   const M=mine2();M[id]=R;ls.set('ckd-rsvp',M);ls.set('ckd-me',{m:d,n:x.n||f.n.value.trim()});evs();toast(R==='NO'?'മറുപടി രേഖപ്പെടുത്തി. അടുത്ത പരിപാടിയിൽ കാണാം. 💙':'മറുപടി രേഖപ്പെടുത്തി. നന്ദി! 💙');pull()}
+  catch(x){E.textContent=x.message==='NAME'?'നിങ്ങളുടെ നമ്പർ അംഗ പട്ടികയിലില്ല. പേര് നൽകുക.':why(x);b.disabled=false;b.textContent='മറുപടി അയക്കുക';return false}});
+ const sync=()=>{$$('#rr [data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===R));$('vgw').hidden=R==='NO'};
+ $('rr').onclick=e=>{const b=e.target.closest('[data-k]');if(b){R=b.dataset.k;sync()}};sync();if(!me.m)$('vm').focus()};
 
 /* gallery */
 const yt=u=>u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/)?.[1];
@@ -1047,14 +1078,14 @@ $('regL').onclick=async e=>{const o=e.target.closest('[data-ok]'),x=e.target.clo
 let who='all',sel=new Set(),cur='';
 const stat=m=>m.st;
 const fill=m=>{const s=stat(m);return cur.replaceAll('{name}',nice(m.n)).replaceAll('{pending}',s?(s.left?s.left+' മാസം':'ഇല്ല, എല്ലാം അടച്ചു ✔'):'കോഓർഡിനേറ്ററോട് ചോദിക്കുക').replaceAll('{paid}',s?'SAR '+s.sum:'—')};
-const fits=m=>who==='all'||(who==='due'?(stat(m)?.left>0):m.a===who);
+const fits=m=>who==='all'||(who==='due'?(stat(m)?.left>0):who.startsWith('ev:')?!(A.att||[]).some(z=>z.ev===who.slice(3)&&z.m===m.m):m.a===who);
 const links=()=>{$$('#list a[data-m]').forEach(a=>{const m=A.members[+a.dataset.m];a.href=wa(m.m,fill(m))});
  $('bGroup').href=wa('',cur.replaceAll('{name}','സുഹൃത്തേ').replace(/.*\{(pending|paid)\}.*\n?/g,''));
  const m=A.members.find((x,i)=>sel.has(i))||A.members.find(fits);$('pv').hidden=!cur.trim()||!m;if(m){$('pvn').textContent=nice(m.n)+' കാണുന്നത് ഇങ്ങനെ:';$('pvt').textContent=fill(m)}};
 const bar=()=>{$('sbar').hidden=!sel.size;$('barN').textContent=sel.size+' പേരെ തിരഞ്ഞെടുത്തു';const v=A.members.map((m,i)=>i).filter(i=>fits(A.members[i]));$('bAll').textContent=v.length&&v.every(i=>sel.has(i))?'തിരഞ്ഞെടുത്തത് ഒഴിവാക്കുക':'എല്ലാവരെയും തിരഞ്ഞെടുക്കുക';$('bAll').disabled=!v.length};
 const pill=m=>{const s=stat(m);return s?`<span class="pill ${s.left?'lag':'ok'}">${s.left?s.left+' മാസം ബാക്കി':'വിഹിതം പൂർണ്ണം'}</span>`:''};
-const list=()=>{const M=A.members,Ar=[...new Set(M.map(m=>m.a))];if(!['all','due',...Ar].includes(who))who='all';const c=f=>M.filter(f).length;
- $('who').innerHTML=[['all','നമ്പറുള്ള എല്ലാവരും',M.length],['due','വിഹിതം ബാക്കിയുള്ളവർ',c(m=>stat(m)?.left>0)],...Ar.map(a=>[a,nice(a),c(m=>m.a===a)])].map(([k,t,n])=>`<button class="chip" data-w="${esc(k)}" aria-pressed="${k===who}">${esc(t)} ${n}</button>`).join('');
+const list=()=>{const M=A.members,Ar=[...new Set(M.map(m=>m.a))];const EV=who.startsWith('ev:')?A.events.find(e=>e.id===who.slice(3)):null;if(!['all','due',...Ar].includes(who)&&!EV)who='all';const c=f=>M.filter(f).length;
+ $('who').innerHTML=[['all','നമ്പറുള്ള എല്ലാവരും',M.length],['due','വിഹിതം ബാക്കിയുള്ളവർ',c(m=>stat(m)?.left>0)],...(EV?[[who,'മറുപടി നൽകാത്തവർ: '+EV.title,c(fits)]]:[]),...Ar.map(a=>[a,nice(a),c(m=>m.a===a)])].map(([k,t,n])=>`<button class="chip" data-w="${esc(k)}" aria-pressed="${k===who}">${esc(t)} ${n}</button>`).join('');
  const v=M.map((m,i)=>[m,i]).filter(([m])=>fits(m));$('shown').textContent=`${v.length} പേർ`;
  $('list').innerHTML=v.map(([m,i])=>`<li class="mem"><label class="ck"><input type="checkbox" data-i="${i}" ${sel.has(i)?'checked':''} aria-label="${esc(nice(m.n))} തിരഞ്ഞെടുക്കുക"></label><div><b>${esc(nice(m.n))}</b><small>${esc(nice(m.a))} · ${show(m.m)}</small>${pill(m)}</div><a class="btn wa sm" data-m="${i}" target="_blank" rel="noopener" aria-label="${esc(nice(m.n))}: WhatsApp"><svg><use href="#wa"/></svg><span>അയക്കുക</span></a><span></span></li>`).join('')||'<li class="none">ഈ വിഭാഗത്തിൽ നമ്പറുള്ള അംഗങ്ങളില്ല.</li>';links();bar()};
 const msgs=()=>{const T0=A.msgs;if(!cur&&T0[0])cur=T0[0].text;$('mtxt').value=cur;$('drafts').innerHTML=T0.map((d,i)=>`<button class="chip" data-d="${i}" aria-pressed="${d.text===cur}">${esc(d.title)}</button>`).join('');$('drafts').hidden=!T0.length;list()};
@@ -1083,8 +1114,12 @@ const thumbs=(inp,box)=>inp.onchange=()=>{box.innerHTML=[...inp.files].slice(0,1
 thumbs($('epo'),$('epv'));thumbs($('gfi'),$('gpv'));
 
 /* events admin */
-const evAdmin=()=>{$('evL').innerHTML=[...A.events].sort((a,b)=>String(b.d).localeCompare(String(a.d))).map(e=>`<li class="${e.show?'':'hid'}">${e.poster?`<img src="${esc(e.poster)}" alt="" referrerpolicy="no-referrer">`:`<span class="ph">${ico('cal')}</span>`}<div><b>${esc(e.title)}</b><small>${dml(e.d)}${e.show?'':' · മറച്ചു'}</small></div><span style="display:flex">${e.show?`<button class="ic" data-ee="${esc(e.id)}" aria-label="തിരുത്തുക">${ico('edit')}</button><button class="ic" data-ex="${esc(e.id)}" aria-label="മറയ്ക്കുക">${ico('x')}</button>`:''}</span></li>`).join('')||'<li style="display:block" class="none">പരിപാടികൾ ഇതുവരെ ചേർത്തിട്ടില്ല.</li>'};
-$('evL').onclick=e=>{const ed=e.target.closest('[data-ee]'),x=e.target.closest('[data-ex]');
+const evAdmin=()=>{$('evL').innerHTML=[...A.events].sort((a,b)=>String(b.d).localeCompare(String(a.d))).map(e=>`<li class="${e.show?'':'hid'}">${e.poster?`<img src="${esc(e.poster)}" alt="" referrerpolicy="no-referrer">`:`<span class="ph">${ico('cal')}</span>`}<div><b>${esc(e.title)}</b><small>${dml(e.d)}${e.show?'':' · മറച്ചു'}</small></div><span style="display:flex">${e.show?`<button class="btn gh sm" data-ea="${esc(e.id)}">മറുപടികൾ ${(A.att||[]).filter(x=>x.ev===e.id).length}</button><button class="ic" data-ee="${esc(e.id)}" aria-label="തിരുത്തുക">${ico('edit')}</button><button class="ic" data-ex="${esc(e.id)}" aria-label="മറയ്ക്കുക">${ico('x')}</button>`:''}</span></li>`).join('')||'<li style="display:block" class="none">പരിപാടികൾ ഇതുവരെ ചേർത്തിട്ടില്ല.</li>'};
+$('evL').onclick=e=>{const ed=e.target.closest('[data-ee]'),x=e.target.closest('[data-ex]'),at=e.target.closest('[data-ea]');
+ if(at){const v=A.events.find(z=>z.id===at.dataset.ea),L=(A.att||[]).filter(z=>z.ev===v.id),grp=k=>L.filter(z=>z.r===k),yes=grp('YES'),gu=yes.reduce((s,z)=>s+z.g,0),done=new Set(L.map(z=>z.m)),left=A.members.filter(m=>!done.has(m.m)).length;
+  const ul=a=>a.length?`<ul>${a.map(z=>`<li><span>${esc(nice(z.n))}${z.g?` <small>+${z.g}</small>`:''}${z.inl?'':' <small>(പട്ടികയിലില്ല)</small>'}</span><small>${esc(nice(z.a))} · ${show(z.m)}</small></li>`).join('')}</ul>`:'<p class="soft">ആരുമില്ല</p>';
+  dlg(`<h3>${esc(v.title)}</h3><p class="soft">${dml(v.d)}</p><p style="margin-top:12px"><b>${yes.length}</b> പേർ പങ്കെടുക്കും${gu?`, കൂടെ ${gu} പേർ (ആകെ ${yes.length+gu})`:''} · <b>${grp('MAYBE').length}</b> ശ്രമിക്കാം · <b>${grp('NO').length}</b> പങ്കെടുക്കാൻ കഴിയില്ല</p><div class="att"><h4>പങ്കെടുക്കും</h4>${ul(yes)}<h4>ശ്രമിക്കാം</h4>${ul(grp('MAYBE'))}<h4>പങ്കെടുക്കാൻ കഴിയില്ല</h4>${ul(grp('NO'))}</div><p class="soft" style="margin-top:16px">നമ്പറുള്ള ${left} അംഗങ്ങൾ മറുപടി നൽകിയിട്ടില്ല.</p><div class="acts">${left?'<button type="button" class="btn wa" id="remind"><svg><use href="#wa"/></svg>മറുപടി നൽകാത്തവരെ ഓർമ്മിപ്പിക്കുക</button>':''}<button type="button" class="btn gh" data-x>അടയ്ക്കുക</button></div>`);
+  if(left)$('remind').onclick=()=>{D2.close();who='ev:'+v.id;sel.clear();cur=`📢 *${v.title}*\nചോക്കാട് പാലിയേറ്റിവ് കെയർ, റിയാദ് ചാപ്റ്റർ\n\nപ്രിയ {name},\n\n🗓 ${dml(v.d)}${v.t?'\n🕘 '+v.t:''}${v.place?'\n📍 '+v.place:''}\n\nഈ പരിപാടിയിൽ നിങ്ങൾ പങ്കെടുക്കുമോ എന്ന് ആപ്പിൽ അറിയിക്കുമല്ലോ 👇\n${url('#events')}\n\nനന്ദി. 💙`;tab='msg';tabs();msgs()};return}
  if(ed){const v=A.events.find(z=>z.id===ed.dataset.ee),f=$('evf');f.id.value=v.id;f.title.value=v.title;f.d.value=v.d;f.t.value=v.t;f.place.value=v.place;f.desc.value=v.desc;$('epv').innerHTML=v.poster?`<img src="${esc(v.poster)}" alt="">`:'';$('evH').textContent='പരിപാടി തിരുത്തുക';$('evNew').hidden=false;f.scrollIntoView({behavior:'smooth',block:'start'})}
  if(x)ask('ഈ പരിപാടി മറയ്ക്കണോ?','പരിപാടികൾ പേജിൽ നിന്ന് മറയും. Sheet-ൽ SHOW കോളം YES ആക്കിയാൽ തിരികെ വരും.',['മറയ്ക്കുക',()=>act({a:'evdel',id:x.dataset.ex})])};
 const evReset=()=>{$('evf').reset();$('evf').id.value='';$('epv').innerHTML='';$('evH').textContent='പുതിയ പരിപാടി';$('evNew').hidden=true};
